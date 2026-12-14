@@ -1,0 +1,196 @@
+/* BugTracker Lite — CSS minimalista, alto contraste, sin librerías.
+   Paleta por severidad coherente en tarjetas y badges:
+   LOW=azul, MEDIUM=ámbar, HIGH=naranja, CRITICAL=rojo. */
+
+:root {
+  --bg: #f4f6f8;
+  --panel: #ffffff;
+  --ink: #14202b;
+  --muted: #46586a;
+  --line: #c9d4df;
+  --accent: #0b5cad;
+  --accent-dark: #084a8a;
+  --success-bg: #e3f4e7;
+  --success-ink: #0d5c26;
+  --error-bg: #fdeaea;
+  --error-ink: #8c1d18;
+  --low: #1d6fb8;
+  --medium: #9a6a00;
+  --high: #c14e00;
+  --critical: #b00020;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  line-height: 1.45;
+}
+
+.app-header {
+  background: var(--ink);
+  color: #ffffff;
+  padding: 1.4rem 1rem;
+  text-align: center;
+}
+.app-header h1 { margin: 0; font-size: 1.9rem; letter-spacing: .02em; }
+.app-header p { margin: .35rem 0 0; color: #c7d5e2; }
+
+.container { max-width: 1080px; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+h2 { font-size: 1.15rem; margin: 1.4rem 0 .7rem; }
+
+/* --- Tarjetas de resumen --- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .9rem;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--muted);
+  border-radius: var(--radius);
+  padding: .9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+}
+.card__label { font-weight: 700; letter-spacing: .08em; font-size: .85rem; color: var(--muted); }
+.card__value { font-size: 2rem; line-height: 1.1; }
+.card--low      { border-top-color: var(--low); }
+.card--medium   { border-top-color: var(--medium); }
+.card--high     { border-top-color: var(--high); }
+.card--critical { border-top-color: var(--critical); }
+
+/* --- Paneles / formulario --- */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem 1.3rem;
+  margin-top: 1.2rem;
+}
+.panel h2 { margin-top: .2rem; }
+
+.field { display: flex; flex-direction: column; gap: .3rem; margin-bottom: .9rem; }
+.field label { font-weight: 600; font-size: .92rem; }
+
+input, select, textarea {
+  font: inherit;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: .5rem .6rem;
+  width: 100%;
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: .55rem 1.1rem;
+  cursor: pointer;
+}
+.btn--primary { background: var(--accent); color: #ffffff; }
+.btn--primary:hover { background: var(--accent-dark); }
+.btn--danger {
+  background: #ffffff;
+  color: var(--critical);
+  border-color: var(--critical);
+  padding: .3rem .7rem;
+  font-size: .88rem;
+}
+.btn--danger:hover { background: var(--error-bg); }
+
+/* --- Mensajes éxito/error --- */
+.message {
+  border-radius: 6px;
+  padding: .6rem .9rem;
+  margin: .8rem 0;
+  font-weight: 600;
+}
+.message--success { background: var(--success-bg); color: var(--success-ink); }
+.message--error   { background: var(--error-bg);   color: var(--error-ink); }
+
+/* --- Filtros --- */
+.filters {
+  display: grid;
+  grid-template-columns: 220px 220px 1fr;
+  gap: 1rem;
+  align-items: end;
+}
+.result-count { color: var(--muted); margin: 0 0 .9rem; font-size: .92rem; }
+
+/* --- Tabla --- */
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: .5rem .65rem;
+  text-align: left;
+  vertical-align: middle;
+  font-size: .94rem;
+}
+th { background: #e9eff5; }
+tbody tr:hover { background: #f0f5fa; }
+td select { width: auto; padding: .3rem .4rem; }
+
+/* --- Badges por severidad --- */
+.badge {
+  display: inline-block;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: .8rem;
+  letter-spacing: .04em;
+  border-radius: 999px;
+  padding: .18rem .6rem;
+  white-space: nowrap;
+}
+.badge--low      { background: var(--low); }
+.badge--medium   { background: var(--medium); }
+.badge--high     { background: var(--high); }
+.badge--critical { background: var(--critical); }
+
+/* Solo lector de pantalla (etiqueta accesible del select de estado por fila) */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.app-footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 1rem;
+  font-size: .9rem;
+}
+
+/* --- Responsive: tarjetas y formulario en columna en pantallas chicas --- */
+@media (max-width: 720px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .form-row, .filters { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BugTracker Lite — Gestor de tickets</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>BugTracker Lite</h1>
+    <p>Reporte y seguimiento de bugs · Fase 3 — Frontend (HTML + CSS + JS puro)</p>
+  </header>
+
+  <main class="container">
+    <!-- Mensaje global éxito/error (lo rellena app.js según el código HTTP) -->
+    <div id="global-message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <!-- ============ RESUMEN: tickets OPEN por severidad ============ -->
+    <section aria-labelledby="summary-title">
+      <h2 id="summary-title">Tickets abiertos por severidad</h2>
+      <div class="cards">
+        <article class="card card--low">
+          <span class="card__label">LOW</span>
+          <strong class="card__value" id="summary-LOW">—</strong>
+        </article>
+        <article class="card card--medium">
+          <span class="card__label">MEDIUM</span>
+          <strong class="card__value" id="summary-MEDIUM">—</strong>
+        </article>
+        <article class="card card--high">
+          <span class="card__label">HIGH</span>
+          <strong class="card__value" id="summary-HIGH">—</strong>
+        </article>
+        <article class="card card--critical">
+          <span class="card__label">CRITICAL</span>
+          <strong class="card__value" id="summary-CRITICAL">—</strong>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ FORMULARIO: crear ticket (POST) ============ -->
+    <section class="panel" aria-labelledby="create-title">
+      <h2 id="create-title">Reportar un nuevo bug</h2>
+      <form id="ticket-form">
+        <div class="field">
+          <label for="title">Título *</label>
+          <input id="title" name="title" type="text" required maxlength="200"
+                 placeholder="Ej.: Login falla con contraseña válida" />
+        </div>
+
+        <div class="field">
+          <label for="description">Descripción</label>
+          <textarea id="description" name="description" rows="3"
+                    placeholder="Pasos para reproducir, comportamiento esperado vs. actual…"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="severity">Severidad *</label>
+            <select id="severity" name="severity" required>
+              <option value="LOW">LOW</option>
+              <option value="MEDIUM" selected>MEDIUM</option>
+              <option value="HIGH">HIGH</option>
+              <option value="CRITICAL">CRITICAL</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="project">Proyecto *</label>
+            <select id="project" name="project" required>
+              <option value="">Cargando proyectos…</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="reporter">Reportado por *</label>
+            <select id="reporter" name="reporter" required>
+              <option value="">Cargando usuarios…</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="form-message" class="message" role="status" aria-live="polite" hidden></div>
+
+        <button type="submit" class="btn btn--primary">Crear ticket</button>
+      </form>
+    </section>
+
+    <!-- ============ LISTADO: filtros (GET) + tabla + PATCH/DELETE ============ -->
+    <section class="panel" aria-labelledby="list-title">
+      <h2 id="list-title">Tickets</h2>
+
+      <div class="filters">
+        <div class="field">
+          <label for="filter-status">Estado</label>
+          <select id="filter-status">
+            <option value="">Todos</option>
+            <option value="OPEN">OPEN</option>
+            <option value="IN_PROGRESS">IN_PROGRESS</option>
+            <option value="RESOLVED">RESOLVED</option>
+            <option value="CLOSED">CLOSED</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-severity">Severidad</label>
+          <select id="filter-severity">
+            <option value="">Todas</option>
+            <option value="LOW">LOW</option>
+            <option value="MEDIUM">MEDIUM</option>
+            <option value="HIGH">HIGH</option>
+            <option value="CRITICAL">CRITICAL</option>
+          </select>
+        </div>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Título</th>
+              <th scope="col">Severidad</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Proyecto</th>
+              <th scope="col">Reportado por</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tickets-body">
+            <tr><td colspan="7">Cargando tickets…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>BugTracker Lite · Frontend → API REST (Spring Boot) → JPA → MySQL</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

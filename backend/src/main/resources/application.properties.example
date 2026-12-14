@@ -1,0 +1,19 @@
+# =====================================================================
+# PLANTILLA (si se sube a GitHub). Copiala como application.properties
+# y completa TU_CONTRASEÑA_AQUI con tu clave local de MySQL.
+#   cp application.properties.example application.properties
+# En produccion se usaria una variable de entorno:
+#   spring.datasource.password=${SPRING_DATASOURCE_PASSWORD}
+# =====================================================================
+
+server.port=8080
+
+spring.datasource.url=jdbc:mysql://localhost:3306/bugtracker_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+spring.datasource.username=bugtracker_app
+spring.datasource.password=TU_CONTRASEÑA_AQUI
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.open-in-view=false
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true

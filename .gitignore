@@ -1,0 +1,10 @@
+# Secretos locales: nunca subir credenciales a GitHub
+**/application.properties
+!**/application.properties.example
+
+# Build de Maven / IDEs
+backend/target/
+target/
+.idea/
+*.iml
+.vscode/
