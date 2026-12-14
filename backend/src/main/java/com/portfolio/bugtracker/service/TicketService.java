@@ -16,10 +16,6 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Logica de negocio de tickets (el Controller solo traduce HTTP).
- * @Transactional: cada metodo corre en su transaccion (open-in-view=false).
- */
 @Service
 @Transactional
 public class TicketService {
@@ -36,7 +32,7 @@ public class TicketService {
         this.userRepository = userRepository;
     }
 
-    /** Crea el ticket forzando status=OPEN y validando FKs (404 si no existen). */
+    // Status is forced to OPEN; project/reporter ids must exist (404 otherwise).
     public Ticket createTicket(Ticket ticket) {
         Project project = projectRepository.findById(ticket.getProject().getId())
                 .orElseThrow(() -> new ResourceNotFoundException("Project", ticket.getProject().getId()));
@@ -45,12 +41,11 @@ public class TicketService {
 
         ticket.setProject(project);
         ticket.setReporter(reporter);
-        ticket.setStatus(Status.OPEN); // regla de negocio: todo ticket nace OPEN
+        ticket.setStatus(Status.OPEN);
         ticket.setId(null);
         return ticketRepository.save(ticket);
     }
 
-    /** Lista con filtros opcionales: ambos, uno solo, o ninguno. */
     @Transactional(readOnly = true)
     public List<Ticket> getTickets(Status status, Severity severity) {
         if (status != null && severity != null) {
@@ -65,7 +60,6 @@ public class TicketService {
         return ticketRepository.findAll();
     }
 
-    /** Actualiza SOLO el estado (dirty checking: JPA persiste al cerrar la tx). */
     public Ticket updateStatus(Long id, Status newStatus) {
         Ticket ticket = ticketRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Ticket", id));
@@ -79,10 +73,7 @@ public class TicketService {
         ticketRepository.delete(ticket);
     }
 
-    /**
-     * Resumen dashboard: conteo OPEN por severidad, SIEMPRE con las 4 claves
-     * (0 si no hay tickets de esa severidad) para que el frontend pinte 4 tarjetas.
-     */
+    // Always returns all four severities (0 when none open) for the dashboard.
     @Transactional(readOnly = true)
     public Map<Severity, Long> getOpenSummaryBySeverity() {
         Map<Severity, Long> summary = new EnumMap<>(Severity.class);

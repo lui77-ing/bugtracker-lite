@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-/** Solo lectura: alimenta el selector "Reportado por" del formulario (Fase 3). */
+/** Read-only: feeds the "Reporter" dropdown in the form. */
 @RestController
 @RequestMapping("/api/users")
 public class UserController {

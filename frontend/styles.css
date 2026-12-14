@@ -1,6 +1,4 @@
-/* BugTracker Lite — CSS minimalista, alto contraste, sin librerías.
-   Paleta por severidad coherente en tarjetas y badges:
-   LOW=azul, MEDIUM=ámbar, HIGH=naranja, CRITICAL=rojo. */
+/* BugTracker Lite styles. Severity palette: LOW blue, MEDIUM amber, HIGH orange, CRITICAL red. */
 
 :root {
   --bg: #f4f6f8;
@@ -43,7 +41,7 @@ body {
 .container { max-width: 1080px; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
 h2 { font-size: 1.15rem; margin: 1.4rem 0 .7rem; }
 
-/* --- Tarjetas de resumen --- */
+/* --- Summary cards --- */
 .cards {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -66,7 +64,7 @@ h2 { font-size: 1.15rem; margin: 1.4rem 0 .7rem; }
 .card--high     { border-top-color: var(--high); }
 .card--critical { border-top-color: var(--critical); }
 
-/* --- Paneles / formulario --- */
+/* --- Panels / form --- */
 .panel {
   background: var(--panel);
   border: 1px solid var(--line);
@@ -118,7 +116,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 }
 .btn--danger:hover { background: var(--error-bg); }
 
-/* --- Mensajes éxito/error --- */
+/* --- Messages --- */
 .message {
   border-radius: 6px;
   padding: .6rem .9rem;
@@ -128,7 +126,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 .message--success { background: var(--success-bg); color: var(--success-ink); }
 .message--error   { background: var(--error-bg);   color: var(--error-ink); }
 
-/* --- Filtros --- */
+/* --- Filters --- */
 .filters {
   display: grid;
   grid-template-columns: 220px 220px 1fr;
@@ -137,7 +135,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 }
 .result-count { color: var(--muted); margin: 0 0 .9rem; font-size: .92rem; }
 
-/* --- Tabla --- */
+/* --- Table --- */
 .table-wrap { overflow-x: auto; }
 table {
   width: 100%;
@@ -155,7 +153,7 @@ th { background: #e9eff5; }
 tbody tr:hover { background: #f0f5fa; }
 td select { width: auto; padding: .3rem .4rem; }
 
-/* --- Badges por severidad --- */
+/* --- Severity badges --- */
 .badge {
   display: inline-block;
   color: #ffffff;
@@ -171,7 +169,7 @@ td select { width: auto; padding: .3rem .4rem; }
 .badge--high     { background: var(--high); }
 .badge--critical { background: var(--critical); }
 
-/* Solo lector de pantalla (etiqueta accesible del select de estado por fila) */
+/* Visually hidden, screen-readers only. */
 .sr-only {
   position: absolute;
   width: 1px; height: 1px;
@@ -189,7 +187,7 @@ td select { width: auto; padding: .3rem .4rem; }
   font-size: .9rem;
 }
 
-/* --- Responsive: tarjetas y formulario en columna en pantallas chicas --- */
+/* --- Responsive --- */
 @media (max-width: 720px) {
   .cards { grid-template-columns: repeat(2, 1fr); }
   .form-row, .filters { grid-template-columns: 1fr; }

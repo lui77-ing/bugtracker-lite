@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-/** Solo lectura: alimenta el selector "Proyecto" del formulario (Fase 3). */
+/** Read-only: feeds the "Project" dropdown in the form. */
 @RestController
 @RequestMapping("/api/projects")
 public class ProjectController {

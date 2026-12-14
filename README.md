@@ -102,7 +102,7 @@ functional positives (create + DB check, summary, status change, combined filter
 and negatives/edge cases (empty title → 400, nonexistent project → 404,
 PATCH/DELETE on missing ID → 404, invalid enum filter → 400).
 
-👉 [`qa-docs/TEST_CASES.md`](qa-docs/TEST_CASES.md)
+[`qa-docs/TEST_CASES.md`](qa-docs/TEST_CASES.md)
 
 ## Project structure / Estructura
 

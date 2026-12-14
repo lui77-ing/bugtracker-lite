@@ -19,12 +19,7 @@ import jakarta.validation.constraints.Size;
 
 import java.time.LocalDateTime;
 
-/**
- * Mapea la tabla `tickets`.
- * Sin @OneToMany inversas en User/Project a proposito: el JSON anida
- * project/reporter una sola vez y no hay recursion infinita al serializar.
- * Tradeoff aceptado en un MVP (con DTOs se puliria en produccion).
- */
+/** No inverse @OneToMany relations: keeps JSON flat (no recursion). MVP tradeoff. */
 @Entity
 @Table(name = "tickets")
 public class Ticket {
@@ -50,8 +45,7 @@ public class Ticket {
     @Column(nullable = false, columnDefinition = "ENUM('OPEN','IN_PROGRESS','RESOLVED','CLOSED')")
     private Status status;
 
-    // El cliente envia solo {"id": n}; el Service valida que exista y
-    // reemplaza esta referencia por la entidad real de la BD.
+    // The client sends only the id; the service replaces it with the managed entity.
     @NotNull(message = "project is required")
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "project_id", nullable = false)

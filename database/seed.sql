@@ -1,9 +1,4 @@
--- =====================================================================
--- BugTracker Lite - Datos semilla (seed) separados del esquema.
--- Uso: ejecutar DESPUES de schema.sql solo si quieres re-sembrar datos
--- sin recrear tablas. Ojo: si ya existen esos id/email, dara error de
--- duplicado a proposito (protege contra doble ejecucion accidental).
--- =====================================================================
+-- Seed data only. Run after schema.sql; fails on duplicate id/email by design.
 
 USE bugtracker_db;
 

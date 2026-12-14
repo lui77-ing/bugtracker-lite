@@ -10,7 +10,6 @@ import jakarta.validation.constraints.NotBlank;
 
 import java.time.LocalDateTime;
 
-/** Mapea la tabla `projects` de schema.sql. */
 @Entity
 @Table(name = "projects")
 public class Project {
@@ -26,7 +25,6 @@ public class Project {
     @Column(columnDefinition = "TEXT")
     private String description;
 
-    // Lo genera MySQL (DEFAULT CURRENT_TIMESTAMP): Hibernate no lo inserta.
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
 

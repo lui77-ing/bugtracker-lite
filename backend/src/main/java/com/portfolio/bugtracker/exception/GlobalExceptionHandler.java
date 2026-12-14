@@ -15,11 +15,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Traduce excepciones a JSON limpio y estable. Contrato para el frontend (Fase 3)
- * y para los casos de prueba QA (Fase 4): 404 si no existe, 400 si valida mal.
- * Nunca se filtra stack-trace ni mensajes internos en el 500.
- */
+/** Error contract: 404 not found, 400 validation, 500 generic (no stack traces). */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -29,7 +25,6 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.NOT_FOUND, ex.getMessage(), request, null);
     }
 
-    /** Fallos de @Valid en el cuerpo (p. ej. title vacio, email invalido). */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> handleValidation(MethodArgumentNotValidException ex,
                                                                 HttpServletRequest request) {
@@ -39,7 +34,6 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.BAD_REQUEST, "Validation failed", request, errors);
     }
 
-    /** JSON roto o enum invalido en query params (?status=FOO) o en el body. */
     @ExceptionHandler({MethodArgumentTypeMismatchException.class, HttpMessageNotReadableException.class})
     public ResponseEntity<Map<String, Object>> handleBadRequest(Exception ex,
                                                                 HttpServletRequest request) {

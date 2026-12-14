@@ -1,12 +1,7 @@
 "use strict";
 
-/* BugTracker Lite — Fase 3. JavaScript puro con Fetch API.
-   Consume la API REST en http://localhost:8080/api (Fase 2).
-   Contrato de errores: el backend responde JSON {message, errors?}.
-   - 400 (validación)  -> se muestran los `errors[]` campo a campo
-   - 404 (ID inexistente) -> se muestra `message`
-   - red caída          -> "No se pudo conectar con el servidor"
-*/
+/* BugTracker Lite frontend. API: http://localhost:8080/api
+   Errors: backend returns {message, errors?} JSON (400 validation / 404 not found). */
 
 const API_BASE = "http://localhost:8080/api";
 const STATUSES = ["OPEN", "IN_PROGRESS", "RESOLVED", "CLOSED"];
@@ -30,9 +25,7 @@ const els = {
   ticketsBody: $("#tickets-body"),
 };
 
-/* ---------------- Utilidades ---------------- */
-
-/** Escapa texto antes de insertarlo en el DOM: previene XSS con títulos. */
+// Escape before rendering: prevents XSS from ticket titles.
 function escapeHtml(value) {
   return String(value ?? "")
     .replaceAll("&", "&amp;")
@@ -53,7 +46,7 @@ function clearMessage(el) {
   el.textContent = "";
 }
 
-/** Traduce la respuesta de error del backend a un mensaje legible. */
+// Human-readable message from the backend error body.
 function errorTextFromBody(body, fallback) {
   if (body && Array.isArray(body.errors) && body.errors.length > 0) {
     return body.errors.join(" · ");
@@ -64,7 +57,7 @@ function errorTextFromBody(body, fallback) {
   return fallback;
 }
 
-/** fetch + lectura segura del JSON. Devuelve {ok, status, body}. */
+// Throws on network error; HTTP errors are returned for the caller to map.
 async function fetchJson(url, options) {
   let response;
   try {
@@ -82,8 +75,6 @@ async function fetchJson(url, options) {
   return { ok: response.ok, status: response.status, body };
 }
 
-/* ---------------- Resumen (GET /api/tickets/summary) ---------------- */
-
 async function loadSummary() {
   const { ok, body } = await fetchJson(`${API_BASE}/tickets/summary`);
   if (!ok) {
@@ -93,8 +84,6 @@ async function loadSummary() {
     els.summaryValues[severity].textContent = String(body[severity] ?? 0);
   }
 }
-
-/* ---------------- Opciones del formulario (GET /users, /projects) ---------------- */
 
 function fillSelect(select, items, labelOf) {
   select.innerHTML = "";
@@ -117,8 +106,6 @@ async function loadFormOptions() {
   fillSelect(els.reporter, usersRes.body, (u) => `${u.name} (${u.role})`);
   fillSelect(els.project, projectsRes.body, (p) => p.name);
 }
-
-/* ---------------- Listado con filtros (GET /api/tickets?...) ---------------- */
 
 function severityBadge(severity) {
   const safe = SEVERITIES.includes(severity) ? severity : "MEDIUM";
@@ -166,12 +153,9 @@ async function loadTickets() {
   renderTickets(body);
 }
 
-/** Recarga resumen + tabla (tras POST/PATCH/DELETE). */
 async function refreshDashboard() {
   await Promise.all([loadSummary(), loadTickets()]);
 }
-
-/* ---------------- Crear ticket (POST) ---------------- */
 
 els.form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -202,14 +186,12 @@ els.form.addEventListener("submit", async (event) => {
       `Ticket creado correctamente (ID ${body.id}, estado ${body.status}).`, "success");
     els.form.reset();
     els.severity.value = "MEDIUM";
-    await loadFormOptions(); // reset() deja los selects en la primera opción
+    await loadFormOptions();
     await refreshDashboard();
   } catch (error) {
     showMessage(els.formMessage, error.message, "error");
   }
 });
-
-/* ---------------- Filtros ---------------- */
 
 for (const control of [els.filterStatus, els.filterSeverity]) {
   control.addEventListener("change", async () => {
@@ -222,8 +204,7 @@ for (const control of [els.filterStatus, els.filterSeverity]) {
   });
 }
 
-/* ---------------- PATCH estado + DELETE (delegación de eventos) ---------------- */
-
+// Event delegation: status PATCH + delete buttons per row.
 els.ticketsBody.addEventListener("change", async (event) => {
   const select = event.target.closest("select[data-ticket-id]");
   if (!select) return;
@@ -270,8 +251,6 @@ els.ticketsBody.addEventListener("click", async (event) => {
     showMessage(els.globalMessage, error.message, "error");
   }
 });
-
-/* ---------------- Arranque ---------------- */
 
 (async function init() {
   try {

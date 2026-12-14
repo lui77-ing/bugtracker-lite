@@ -10,18 +10,13 @@ import java.util.List;
 
 public interface TicketRepository extends JpaRepository<Ticket, Long> {
 
-    /** Filtros opcionales de GET /api/tickets (metodos derivados, sin SQL a mano). */
     List<Ticket> findByStatus(Status status);
 
     List<Ticket> findBySeverity(Severity severity);
 
     List<Ticket> findByStatusAndSeverity(Status status, Severity severity);
 
-    /**
-     * Resumen del dashboard: tickets OPEN agrupados por severidad.
-     * Devuelve filas [Severity, Conteo]; las severidades sin tickets OPEN
-     * no aparecen aqui: el Service las rellena con 0.
-     */
+    // Rows are [severity, count]; severities with no OPEN tickets are absent (service fills 0).
     @Query("SELECT t.severity, COUNT(t) FROM Ticket t WHERE t.status = :status GROUP BY t.severity")
     List<Object[]> countBySeverityWhereStatus(Status status);
 }

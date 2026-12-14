@@ -13,7 +13,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-/** Mapea la tabla `users` de schema.sql (nombre explicito: USER es reservada). */
+/** users table (USER is a reserved word in MySQL). */
 @Entity
 @Table(name = "users")
 public class User {
