@@ -1,5 +1,9 @@
 # BugTracker Lite
 
+![Dashboard](docs/screenshots/dashboard.png)
+
+![MySQL Workbench — verification query results](docs/screenshots/workbench-results.png)
+
 > **ES:** Gestor web de tickets para reportar y dar seguimiento a bugs, construido por fases (SQL → API REST → frontend → QA) como proyecto de portafolio para roles de **QA Tester Manual Junior**, **Soporte Técnico TI** y **Trainee Backend**.
 >
 > **EN:** A web ticket manager to report and track bugs, built phase by phase (SQL → REST API → frontend → QA) as a portfolio project for **Junior Manual QA Tester**, **IT Support** and **Trainee Backend** roles.
@@ -119,6 +123,8 @@ bugtracker-lite/
 │   └── resources/           application.properties.example (real one is gitignored)
 ├── frontend/                index.html · styles.css · app.js (vanilla JS)
 ├── database/                schema.sql (DDL+seed+checks) · seed.sql
+├── docs/
+│   └── screenshots/         dashboard.png · workbench-results.png
 ├── qa-docs/                 TEST_CASES.md
 └── README.md
 ```
